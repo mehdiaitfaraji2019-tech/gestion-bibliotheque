@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\LivreResource;
 use App\Services\LivreService;
 use Illuminate\Http\JsonResponse;
+use App\DTOs\Livre\CreateLivreDTO;
+use App\Http\Requests\Livre\StoreLivreRequest;
 
 class LivreController extends Controller
 {
@@ -25,5 +27,22 @@ class LivreController extends Controller
         $livre = $this->livreService->getById($id);
 
         return (new LivreResource($livre))->response();
+    }
+        public function store(StoreLivreRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+
+        $dto = new CreateLivreDTO(
+            titre: $data['titre'],
+            auteur: $data['auteur'],
+            prix: (float) $data['prix'],
+            quantite: (int) $data['quantite'],
+        );
+
+        $livre = $this->livreService->create($dto);
+
+        return (new LivreResource($livre))
+            ->response()
+            ->setStatusCode(201);
     }
 }
