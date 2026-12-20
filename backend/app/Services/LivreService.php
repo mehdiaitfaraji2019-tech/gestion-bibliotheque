@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Livre;
 use Illuminate\Database\Eloquent\Collection;
 use App\DTOs\Livre\CreateLivreDTO;
+use App\DTOs\Livre\UpdateLivreDTO;
 
 class LivreService
 {
@@ -20,5 +21,12 @@ class LivreService
         public function create(CreateLivreDTO $dto): Livre
     {
         return Livre::create($dto->toArray());
+    }
+        public function update(int $id, UpdateLivreDTO $dto): Livre
+    {
+        $livre = $this->getById($id);
+        $livre->update($dto->toArray());
+
+        return $livre->refresh();
     }
 }

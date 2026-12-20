@@ -8,6 +8,8 @@ use App\Services\LivreService;
 use Illuminate\Http\JsonResponse;
 use App\DTOs\Livre\CreateLivreDTO;
 use App\Http\Requests\Livre\StoreLivreRequest;
+use App\DTOs\Livre\UpdateLivreDTO;
+use App\Http\Requests\Livre\UpdateLivreRequest;
 
 class LivreController extends Controller
 {
@@ -44,5 +46,20 @@ class LivreController extends Controller
         return (new LivreResource($livre))
             ->response()
             ->setStatusCode(201);
+    }
+        public function update(UpdateLivreRequest $request, int $id): JsonResponse
+    {
+        $data = $request->validated();
+
+        $dto = new UpdateLivreDTO(
+            titre: $data['titre'] ?? null,
+            auteur: $data['auteur'] ?? null,
+            prix: isset($data['prix']) ? (float) $data['prix'] : null,
+            quantite: isset($data['quantite']) ? (int) $data['quantite'] : null,
+        );
+
+        $livre = $this->livreService->update($id, $dto);
+
+        return (new LivreResource($livre))->response();
     }
 }
