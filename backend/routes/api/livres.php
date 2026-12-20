@@ -8,4 +8,8 @@ Route::prefix('livres')->group(function () {
     Route::get('/{id}', [LivreController::class, 'show'])
         ->whereNumber('id');
     Route::post('/', [LivreController::class, 'store']);
+    Route::put('/{id}', [LivreController::class, 'update'])
+        ->whereNumber('id');
+    Route::patch('/{id}', [LivreController::class, 'update'])
+        ->whereNumber('id');
 });

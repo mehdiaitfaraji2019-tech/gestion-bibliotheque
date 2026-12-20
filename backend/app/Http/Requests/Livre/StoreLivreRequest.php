@@ -4,7 +4,7 @@ namespace App\Http\Requests\Livre;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreLivreRequest extends FormRequest
+class UpdateLivreRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -13,11 +13,15 @@ class StoreLivreRequest extends FormRequest
 
     public function rules(): array
     {
+        $presence = $this->isMethod('patch')
+            ? ['sometimes', 'required']
+            : ['required'];
+
         return [
-            'titre' => ['required', 'string', 'max:255'],
-            'auteur' => ['required', 'string', 'max:150'],
-            'prix' => ['required', 'numeric', 'min:0', 'max:99999999.99'],
-            'quantite' => ['required', 'integer', 'min:0', 'max:4294967295'],
+            'titre' => [...$presence, 'string', 'max:255'],
+            'auteur' => [...$presence, 'string', 'max:150'],
+            'prix' => [...$presence, 'numeric', 'min:0', 'max:99999999.99'],
+            'quantite' => [...$presence, 'integer', 'min:0', 'max:4294967295'],
         ];
     }
 }
