@@ -10,12 +10,13 @@ use App\DTOs\Livre\CreateLivreDTO;
 use App\Http\Requests\Livre\StoreLivreRequest;
 use App\DTOs\Livre\UpdateLivreDTO;
 use App\Http\Requests\Livre\UpdateLivreRequest;
+use Illuminate\Http\Response;
 
 class LivreController extends Controller
 {
     public function __construct(
         private LivreService $livreService
-    ) {}
+    ){}
 
     public function index(): JsonResponse
     {
@@ -61,5 +62,11 @@ class LivreController extends Controller
         $livre = $this->livreService->update($id, $dto);
 
         return (new LivreResource($livre))->response();
+    }
+        public function destroy(int $id): Response
+    {
+        $this->livreService->delete($id);
+
+        return response()->noContent();
     }
 }

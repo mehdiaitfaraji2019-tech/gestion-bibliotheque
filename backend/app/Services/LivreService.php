@@ -29,4 +29,9 @@ class LivreService
 
         return $livre->refresh();
     }
+        public function delete(int $id): void
+    {
+        $livre = $this->getById($id);
+        $livre->delete();
+    }
 }
