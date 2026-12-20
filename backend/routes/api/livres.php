@@ -12,4 +12,6 @@ Route::prefix('livres')->group(function () {
         ->whereNumber('id');
     Route::patch('/{id}', [LivreController::class, 'update'])
         ->whereNumber('id');
+        Route::delete('/{id}', [LivreController::class, 'destroy'])
+        ->whereNumber('id');
 });
